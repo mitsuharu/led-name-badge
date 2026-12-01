@@ -48,6 +48,9 @@ button.primary { background: var(--acc); border-color: var(--acc); color:#fff; f
 button.danger { color: var(--err); }
 button:disabled { opacity: .5; cursor: default; }
 .note { color: var(--mut); font-size: .85rem; margin: 6px 0 0; }
+.val { display: inline-block; min-width: 2.2em; text-align: right; font-variant-numeric: tabular-nums; }
+.hint { color: var(--mut); }
+.reset { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
 .status { color: var(--mut); font-size: .9rem; min-height: 1.3em; }
 .status.ok { color: var(--ok); } .status.err { color: var(--err); }
 .tabs { display:flex; flex-wrap:wrap; gap:6px; margin-bottom: 10px; }
