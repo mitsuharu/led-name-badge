@@ -86,6 +86,9 @@ async function getDevice() {
   return devs.find((d) => d.collections.some((c) => c.outputReports && c.outputReports.length)) || devs[0];
 }
 
+// 書き込み前の案内。空にすると行の高さと余白だけが残って見えるため、リセット後もこの文に戻す。
+const STATUS_HINT = $('status').textContent;
+
 let sending = false;
 async function send() {
   // 書き込み中にもう一度押されると、2 回分のレポートが交互に混ざってバッジに届くため、送信を 1 つに限る。
@@ -195,7 +198,7 @@ $('reset').onclick = () => {
   if (!confirm('すべてのメッセージと設定を初期値に戻します。よろしいですか？（元に戻せません）')) return;
   state = initialState();
   refresh();
-  $('status').textContent = '';
+  $('status').textContent = STATUS_HINT;
   $('status').className = 'status';
 };
 $('remove').onclick = () => {
