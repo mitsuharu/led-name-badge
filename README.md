@@ -2,7 +2,7 @@
 
 ![LEDネームバッジ風に「Shigezone で販売している LEDネームバッジの書き換え Web アプリ」とスクロール表示するアニメーション](docs/images/banner.gif)
 
-このGIFは、このアプリの派生の [LEDバナー](https://mitsuharu.github.io/led-banner/) で作成しました。
+<sub>※ このGIFは、このアプリの派生の [LEDバナー](https://mitsuharu.github.io/led-banner/) で作成しました。</sub>
 
 [Shigezone（シゲゾーン）](https://www.shigezone.com/)で販売している [LEDネームバッジ](https://www.shigezone.com/p/p916/) を、ブラウザから書き換える Web アプリです。
 
