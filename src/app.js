@@ -155,6 +155,7 @@ function loadForm() {
     if (el.type === 'checkbox') el.checked = !!m[f]; else el.value = m[f];
   });
   $('speedv').textContent = m.speed;
+  $('thresholdv').textContent = m.threshold;
   $('brightness').value = state.brightness;
   $('remove').disabled = state.messages.length <= 1;
 }
@@ -165,6 +166,7 @@ fields.forEach((f) => {
     const m = cur();
     m[f] = el.type === 'checkbox' ? el.checked : (el.type === 'text' || f === 'font') ? el.value : Number(el.value);
     if (f === 'speed') $('speedv').textContent = m.speed;
+    if (f === 'threshold') $('thresholdv').textContent = m.threshold;
     if (renderFields.has(f)) m.bitmap = renderText(m);
     if (f === 'text') renderTabs();
     drawDots(); restartPreview(); save();
@@ -188,6 +190,14 @@ $('delcols').onclick = () => editBitmap((bm) => {
 $('clear').onclick = () => editBitmap((bm) => bm.px.fill(0));
 $('invert').onclick = () => editBitmap((bm) => { bm.px = bm.px.map((v) => (v ? 0 : 1)); });
 $('regen').onclick = () => { cur().bitmap = renderText(cur()); drawDots(); restartPreview(); save(); };
+// 8 件のメッセージやドット編集の内容が消えて元に戻せないため、確認してから戻す。
+$('reset').onclick = () => {
+  if (!confirm('すべてのメッセージと設定を初期値に戻します。よろしいですか？（元に戻せません）')) return;
+  state = initialState();
+  refresh();
+  $('status').textContent = '';
+  $('status').className = 'status';
+};
 $('remove').onclick = () => {
   if (state.messages.length <= 1) return;
   state.messages.splice(state.cur, 1);
